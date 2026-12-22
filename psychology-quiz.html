@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Psychology Quiz: Chapters 1 and 2</title>
+<style>
+:root{--bg:#fff;--tx:#1d2433;--mu:#5a6478;--ln:#d5dae3;--ac:#1f4e8c;--bd:#eef2f8;--ok:#17703a;--okb:#e4f5ea;--bad:#b3261e;--badb:#fbe9e7}
+@media(prefers-color-scheme:dark){:root{--bg:#14181f;--tx:#e8ebf1;--mu:#a3acbd;--ln:#313846;--ac:#8db4ee;--bd:#1d2330;--ok:#7fd49c;--okb:#16301f;--bad:#f2a29b;--badb:#3a1c19}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+main{max-width:46rem;margin:0 auto;padding:1.5rem 1.25rem 4rem}
+h1{font-size:1.7rem;text-align:center;margin:.5rem 0 .25rem;color:var(--ac)}
+.sub{text-align:center;color:var(--mu);margin:0 0 1rem}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--ac);padding:.6rem 0;margin-bottom:1.5rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+button{font:inherit;cursor:pointer;border-radius:6px;padding:.3rem .9rem;border:1px solid var(--ac);background:none;color:var(--ac)}
+h2{font-size:1.15rem;background:var(--bd);border-left:4px solid var(--ac);padding:.5rem .85rem;margin:2rem 0 .8rem}
+.q{margin-bottom:1.1rem;padding:.8rem .95rem;border:1px solid var(--ln);border-radius:8px}
+.q.ok{border-color:var(--ok)}.q.bad{border-color:var(--bad)}
+.q>p{margin:0 0 .5rem}.n{font-weight:bold;color:var(--ac)}
+label{display:block;padding:.35rem .6rem;margin:.2rem 0;border-radius:6px;cursor:pointer}
+label:hover{background:var(--bd)}
+label.r{background:var(--okb);color:var(--ok)}label.w{background:var(--badb);color:var(--bad)}
+.fb{display:none;margin:.6rem 0 0;padding:.6rem .8rem;border-radius:6px;background:var(--bd)}
+.fb b.o{color:var(--ok)}.fb b.x{color:var(--bad)}
+.fin{display:none;text-align:center;font-size:1.2rem;padding:1rem;background:var(--bd);border-radius:8px}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<h1>General Psychology Quiz</h1>
+<p class="sub">50 questions: Chapter 1 (Essence of Psychology) and Chapter 2 (Sensation and Perception). Choose an answer to see the result and a short explanation.</p>
+<div class="bar"><span id="sc" aria-live="polite"></span><button id="rs">Restart</button></div>
+<div id="qz"></div><div class="fin" id="fin"></div>
+</main>
+<script>
+/* [question, [options], index of correct option, explanation] */
+const S=[
+{t:"Chapter 1: Essence of Psychology",q:[
+["The Greek word “logos”, from which “psychology” is derived, means:",["Mind","Soul","Behavior","Study or knowledge"],3,"Psyche means mind or soul, and logos means study, knowledge or discourse."],
+["Which is the scientific definition of psychology used in the module?",["The study of the soul","The study of the mind only","The scientific study of human behavior and the underlying mental processes","The study of abnormal behavior"],2,"The definition has three parts: science, behavior and mental processes."],
+["Which of the following is a mental process rather than overt behavior?",["Talking","Facial expression","Walking","Thinking"],3,"Thinking, feeling and remembering are internal (covert) activities. Talking, expressions and movement are overt behavior."],
+["Which is NOT one of the four goals of psychology?",["Description","Prediction","Persuasion","Control"],2,"The four goals are description, explanation, prediction and control."],
+["A teacher asks a failing student’s parents about her home background to find out why she behaves oddly. Which goal is this?",["Description","Explanation","Prediction","Control"],1,"Explanation looks for the reasons behind observed behavior (“Why is it happening?”)."],
+["Using learning strategies to help a failing student become successful serves which goal?",["Description","Explanation","Prediction","Control"],3,"Control means changing undesirable behavior into desirable behavior."],
+["Psychology began as a science in 1879, when ___ opened a laboratory at the University of Leipzig.",["Sigmund Freud","William James","John B. Watson","Wilhelm Wundt"],3,"Wundt is called the father of modern psychology and used objective introspection."],
+["Who founded structuralism, which tried to find the basic elements of the mind through introspection?",["Edward Titchener","William James","Max Wertheimer","John B. Watson"],0,"Titchener, Wundt’s student, analyzed the mind into sensations, images and feelings."],
+["Which school studied how the mind helps people adapt and function in the real world?",["Structuralism","Functionalism","Psychoanalysis","Gestalt psychology"],1,"Functionalism, founded by William James, held that psychological processes are adaptive."],
+["The Gestalt claim “the whole is greater than the sum of its parts” means that the mind:",["Is made of simple elements","Cannot be studied","Is more than its separate elements","Is controlled by the unconscious"],2,"Wertheimer and colleagues argued that the mind is a whole pattern, not a sum of parts."],
+["Who founded behaviorism, which studies only observable and measurable behavior?",["Sigmund Freud","John B. Watson","Edward Titchener","William James"],1,"Watson held that consciousness cannot be located or measured, so it cannot be studied scientifically."],
+["Which school compared consciousness to the tip of an iceberg, with a hidden unconscious below?",["Behaviorism","Functionalism","Psychoanalysis","Structuralism"],2,"Freud’s psychoanalysis studies the unconscious, using case studies, hypnosis and dream analysis."],
+["Which modern perspective is called the “black box” approach?",["Cognitive","Humanistic","Biological","Behavioral"],3,"Behaviorists look at environmental input and behavior output, not at the processes inside the mind."],
+["Which perspective emphasizes free will, human uniqueness and self-actualization?",["Humanistic","Psychodynamic","Biological","Behavioral"],0,"The humanistic perspective aims to help people express themselves and reach their full potential."],
+["The perspective concerned with how people reason, remember, solve problems and form beliefs is the:",["Biological perspective","Sociocultural perspective","Cognitive perspective","Psychodynamic perspective"],2,"The cognitive perspective focuses on mental processes."],
+["Which perspective explains behavior through the brain, brain chemicals and genetic heritage?",["Sociocultural","Biological","Humanistic","Cognitive"],1,"The biological perspective studies how bodily events and functioning affect behavior, feelings and thoughts."],
+["A researcher studies how group membership and cultural rules affect attitudes. Which perspective is this?",["Behavioral","Biological","Psychodynamic","Sociocultural"],3,"The sociocultural perspective focuses on the social and cultural context of behavior."],
+["Which branch applies psychological principles in organizations to increase productivity?",["Forensic psychology","Industrial psychology","Educational psychology","Health psychology"],1,"Industrial psychology serves industries and organizations."],
+["How does counseling psychology differ from clinical psychology?",["It helps people with less severe problems","It studies only animals","It deals only with legal issues","It studies only children"],0,"Both help people, but counseling psychologists work with less severe problems than clinical psychologists."],
+["The observer effect, a limitation of naturalistic observation, means that:",["The researcher cannot see the behavior","Subjects who know they are watched may behave artificially","Only large groups can be observed","Results always prove causation"],1,"People or animals who know they are being watched may behave unnaturally."],
+["What is the main disadvantage of a case study?",["It gives too little data","It cannot be used with people","Results may not generalize to others","It needs thousands of participants"],2,"A case gives rich data about one person, but findings may not apply to others."],
+["What can correlational research NOT show?",["That a relationship exists","The strength of the relationship","The direction of the relationship","That one variable causes the other"],3,"Correlation does not prove cause and effect."],
+["Group 1 gets tutorial support and group 2 does not; academic performance is then measured. The independent variable is:",["Academic performance","Group 2","Tutorial support","Students’ age"],2,"The independent variable is the manipulated factor. Academic performance is the dependent variable."],
+["A control group is:",["The group whose experience is manipulated","A group treated like the experimental group except for the manipulated factor","Any group of volunteers","The group that is measured"],1,"It serves as the baseline against which the effect of the manipulation is compared."],
+["Which step of scientific research comes right after defining the problem?",["Reporting results","Drawing conclusions","Testing the hypothesis","Formulating the hypothesis"],3,"The order is: define the problem, formulate a hypothesis, test it, draw conclusions, report results."]
+]},
+{t:"Chapter 2: Sensation and Perception",q:[
+["Perception differs from sensation because perception:",["Detects stimuli at the receptors","Organizes sensations into meaningful patterns","Happens only in the eyes","Needs no brain"],1,"Sensation detects stimuli. Perception is the brain interpreting them, giving order and meaning."],
+["Which is largely a perceptual process?",["Seeing a color","Hearing a sound","Tasting something bitter","Forming a melody from sounds"],3,"Color, sound and taste are basic sensations. Forming melodies and shapes is perception."],
+["Oliver Sacks’ patient could see a pin on the floor but mistook his wife’s head for a hat. This shows that:",["His sensation was damaged but perception was normal","His perception was damaged while sensation was intact","He was nearsighted","He could not hear"],1,"He sensed facial features but could not organize them into a face (prosopagnosia)."],
+["The absolute threshold is the minimum stimulation detected:",["Every time","Half of the time (50%)","10% of the time","Only when attention is high"],1,"It is defined as the minimum level detected 50 percent of the time."],
+["A faint sound is presented 30 times and you detect it 15 times. That intensity is your:",["Difference threshold","Just noticeable difference","Absolute threshold","Response bias"],2,"Detection 50% of the time defines the absolute threshold (limen)."],
+["Response bias refers to:",["Gradual loss of sensitivity","The smallest noticeable change","How ready a person is to report a stimulus","The focus and margin of attention"],2,"It is a psychological factor, such as hearing footsteps more readily in a neighborhood you think is dangerous."],
+["The jnd for weight is about 2%. By Weber’s law, how much change must you add to a 100-ounce weight to notice it?",["1 ounce","2 ounces","5 ounces","20 ounces"],1,"2% of 100 ounces is 2 ounces (for 50 ounces it would be 1 ounce)."],
+["After a few minutes in a room you stop noticing its smell. This is:",["Absolute threshold","Sensory adaptation","Retinal disparity","Closure"],1,"Receptors respond less to an unchanging stimulus."],
+["Why do we not fully adapt to extremely intense sensations such as severe pain?",["Receptors do not respond to pain","Pain is a perception","Ignoring them could be harmful or fatal","Intense stimuli are not real"],2,"Continuing to notice dangerous stimuli is adaptive."],
+["Attention is the perceptual process that:",["Detects all stimuli equally","Stores information permanently","Selects certain inputs for awareness and ignores others","Fills gaps in stimulation"],2,"It makes perception selective."],
+["A guest gets special attention because a new person contrasts with the surroundings. Which external factor is this?",["Repetition","Movement","Novelty","Intensity"],2,"Novel stimuli create contrast and capture attention."],
+["Which of these is an INTERNAL factor affecting attention?",["Size","Movement","Repetition","Set (expectancy)"],3,"Set and motives or needs are internal. Size, repetition, novelty and movement are external."],
+["A husband expecting an important call hears the phone at night, but his wife hears only the baby cry. This shows:",["Set (expectancy)","Closure","Motion parallax","Size constancy"],0,"We are primed for the input we expect."],
+["In figure-ground perception, the words on a page are:",["The ground","Contours","The figure","An illusion"],2,"The words stand out as the figure and the page is the ground."],
+["Contours are formed when:",["There is a marked difference in brightness or color","The eyes turn inward","Objects are the same color","Lines are parallel"],0,"Contours separate figure from ground. Camouflage disrupts them."],
+["Items that are close together in space or time are seen as a group. This is the law of:",["Closure","Similarity","Continuation","Proximity"],3,"Proximity means nearness."],
+["Seeing a circle with small gaps as a complete circle illustrates:",["Closure","Proximity","Similarity","Symmetry"],0,"Closure fills in gaps in stimulation."],
+["A pattern of dots and rings is seen as a six-pointed star rather than two separate shapes. Which law won over similarity?",["Proximity","Good figure (symmetry)","Continuation","Closure"],1,"We tend to organize parts into a balanced, symmetrical figure."],
+["As an object gets closer, retinal disparity (a binocular cue):",["Decreases","Stays the same","Increases","Disappears"],2,"The closer the object, the greater the difference between the two retinal images."],
+["Which is a monocular depth cue?",["Convergence","Retinal disparity","Motion parallax","Both eyes turning inward"],2,"Convergence and retinal disparity need two eyes. Motion parallax needs only one."],
+["An object that overlaps another appears closer. This cue is:",["Interposition","Texture gradient","Elevation","Shading"],0,"Interposition is a pictorial cue."],
+["Railroad tracks seem to come closer together in the distance. Which cue is this?",["Aerial perspective","Linear perspective","Accommodation","Convergence"],1,"Parallel lines appear to converge with distance."],
+["A car a block away does not look smaller than one half a block away, even though its retinal image is smaller. This is:",["Size constancy","Shape constancy","Brightness constancy","The moon illusion"],0,"We interpret the smaller image as greater distance, not smaller size."],
+["In the Müller-Lyer illusion, two lines that are actually ___ appear different in length.",["Different","Parallel","Equal","Curved"],2,"Measuring them with a ruler shows they are equal."],
+["A book held at an angle still looks rectangular although its retinal image is not. This is:",["Size constancy","Brightness constancy","Interposition","Shape constancy"],3,"The brain compensates for the slant of the object."]
+]}];
+const $=s=>document.querySelector(s);let R={},T=0;S.forEach(s=>T+=s.q.length);
+function upd(){const v=Object.values(R),c=v.filter(Boolean).length;$("#sc").textContent="Score: "+c+" / "+T+"  |  Answered: "+v.length+" / "+T;
+if(v.length===T){const f=$("#fin");f.style.display="block";f.textContent="Finished. Your score is "+c+" out of "+T+" ("+Math.round(c/T*100)+"%)."}}
+function build(){R={};$("#fin").style.display="none";let h="",n=0;
+S.forEach(s=>{h+="<h2>"+s.t+"</h2>";s.q.forEach(q=>{n++;
+h+='<div class="q" id="q'+n+'"><p><span class="n">'+n+'.</span> '+q[0]+'</p>'+
+q[1].map((o,i)=>'<label><input type="radio" name="r'+n+'" value="'+i+'"> '+String.fromCharCode(65+i)+'. '+o+'</label>').join("")+
+'<div class="fb" id="f'+n+'" aria-live="polite"></div></div>'})});
+$("#qz").innerHTML=h;upd();n=0;
+S.forEach(s=>s.q.forEach(q=>{const k=++n,box=document.getElementById("q"+k);
+box.querySelectorAll("input").forEach(inp=>inp.onchange=()=>{
+const p=+inp.value,ok=p===q[2],ls=box.querySelectorAll("label");
+box.querySelectorAll("input").forEach(i=>i.disabled=true);
+ls[q[2]].classList.add("r");if(!ok)ls[p].classList.add("w");
+box.classList.add(ok?"ok":"bad");
+const f=document.getElementById("f"+k);f.style.display="block";
+f.innerHTML=(ok?'<b class="o">Correct.</b> ':'<b class="x">Incorrect.</b> The answer is '+String.fromCharCode(65+q[2])+'. ')+q[3];
+R[k]=ok;upd()})}))}
+$("#rs").onclick=()=>{build();scrollTo({top:0})};build();
+</script>
+</body>
+</html>
